@@ -8,8 +8,13 @@ dependencies {
     implementation libs.annotation.jvm
 }
 
-
 java {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
+}
+
+// Enforce the Java 17 API surface even when Gradle itself runs on a newer JDK.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
 }
